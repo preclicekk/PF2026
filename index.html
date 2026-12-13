@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a20">
+  <meta name="description" content="PF 2027 — ať nový rok přinese klid, radost a chvíle, na které stojí za to vzpomínat.">
+  <title>PF 2027 — šťastný nový rok</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #101a20;
+      --night-soft: #17252b;
+      --ivory: #f4efe4;
+      --muted: #b6b9b2;
+      --gold: #d7bb83;
+      --gold-light: #f0dfb5;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      min-width: 320px;
+      min-height: 100svh;
+      margin: 0;
+      color: var(--ivory);
+      background:
+        radial-gradient(ellipse at 50% 37%, rgba(76, 105, 101, .19), transparent 43%),
+        radial-gradient(ellipse at 50% 100%, rgba(174, 137, 83, .09), transparent 42%),
+        var(--night);
+      font-family: "DM Sans", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      position: relative;
+      display: grid;
+      min-height: 100svh;
+      place-items: center;
+      overflow: hidden;
+      padding: 48px 24px 32px;
+      isolation: isolate;
+    }
+
+    .page::before,
+    .page::after {
+      position: absolute;
+      z-index: -1;
+      content: "";
+      pointer-events: none;
+    }
+
+    .page::before {
+      inset: 20px;
+      border: 1px solid rgba(215, 187, 131, .17);
+    }
+
+    .page::after {
+      width: min(74vw, 720px);
+      aspect-ratio: 1;
+      left: 50%;
+      top: 45%;
+      border: 1px solid rgba(215, 187, 131, .08);
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 48px rgba(215, 187, 131, .018), 0 0 0 96px rgba(215, 187, 131, .014);
+    }
+
+    .corner {
+      position: absolute;
+      width: 9px;
+      height: 9px;
+      border-color: var(--gold);
+      opacity: .6;
+    }
+    .corner--tl { top: 20px; left: 20px; border-top: 1px solid; border-left: 1px solid; }
+    .corner--tr { top: 20px; right: 20px; border-top: 1px solid; border-right: 1px solid; }
+    .corner--bl { bottom: 20px; left: 20px; border-bottom: 1px solid; border-left: 1px solid; }
+    .corner--br { bottom: 20px; right: 20px; border-bottom: 1px solid; border-right: 1px solid; }
+
+    .card {
+      width: min(100%, 680px);
+      text-align: center;
+      animation: arrive 1.1s cubic-bezier(.2, .75, .25, 1) both;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: .3em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      width: 34px;
+      height: 1px;
+      background: rgba(215, 187, 131, .55);
+      content: "";
+    }
+
+    .ornament {
+      display: block;
+      width: 188px;
+      height: 112px;
+      margin: 19px auto 4px;
+      overflow: visible;
+    }
+
+    .ornament .orbit {
+      transform-origin: 94px 83px;
+      animation: breathe 8s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      color: var(--ivory);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(72px, 16vw, 142px);
+      font-weight: 400;
+      letter-spacing: -.075em;
+      line-height: .96;
+      text-shadow: 0 4px 50px rgba(215, 187, 131, .1);
+    }
+
+    h1 span {
+      color: var(--gold);
+      font-style: italic;
+      letter-spacing: -.065em;
+    }
+
+    .wish {
+      max-width: 430px;
+      margin: 25px auto 0;
+      color: var(--muted);
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(18px, 3.2vw, 22px);
+      font-weight: 400;
+      line-height: 1.7;
+    }
+
+    .signature {
+      margin: 13px 0 0;
+      color: var(--gold-light);
+      font-size: 11px;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+    }
+
+    .share {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-top: 34px;
+      padding: 0 19px;
+      border: 1px solid rgba(215, 187, 131, .45);
+      border-radius: 2px;
+      color: var(--gold-light);
+      background: rgba(16, 26, 32, .25);
+      font: 500 10px "DM Sans", sans-serif;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color .2s ease, background .2s ease, color .2s ease;
+    }
+
+    .share:hover { border-color: var(--gold); background: rgba(215, 187, 131, .09); }
+    .share:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 4px; }
+    .share svg { width: 14px; height: 14px; }
+
+    .status {
+      min-height: 18px;
+      margin: 10px 0 0;
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .footer {
+      position: absolute;
+      right: 32px;
+      bottom: 30px;
+      left: 32px;
+      color: rgba(244, 239, 228, .42);
+      font-size: 9px;
+      letter-spacing: .2em;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    @keyframes arrive {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes breathe {
+      0%, 100% { transform: rotate(-3deg) scale(.98); opacity: .78; }
+      50% { transform: rotate(3deg) scale(1.02); opacity: 1; }
+    }
+
+    @media (max-width: 520px) {
+      .page { padding: 38px 26px 56px; }
+      .page::before { inset: 12px; }
+      .corner--tl { top: 12px; left: 12px; }
+      .corner--tr { top: 12px; right: 12px; }
+      .corner--bl { bottom: 12px; left: 12px; }
+      .corner--br { bottom: 12px; right: 12px; }
+      .ornament { width: 158px; height: 96px; margin-top: 24px; }
+      .footer { bottom: 23px; font-size: 8px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <span class="corner corner--tl" aria-hidden="true"></span>
+    <span class="corner corner--tr" aria-hidden="true"></span>
+    <span class="corner corner--bl" aria-hidden="true"></span>
+    <span class="corner corner--br" aria-hidden="true"></span>
+
+    <article class="card" aria-labelledby="greeting">
+      <div class="eyebrow">Šťastný nový rok</div>
+      <svg class="ornament" viewBox="0 0 188 112" fill="none" aria-hidden="true">
+        <g class="orbit" stroke="#d7bb83" stroke-width=".8">
+          <path d="M94 16v13M94 94v13M27 60h13M148 60h13M46.6 12.6l9.2 9.2M132.2 98.2l9.2 9.2M141.4 12.6l-9.2 9.2M55.8 98.2l-9.2 9.2" opacity=".55"/>
+          <circle cx="94" cy="61" r="29" opacity=".3"/>
+          <circle cx="94" cy="61" r="43" opacity=".16"/>
+          <path d="M94 36 96.2 58.8 119 61 96.2 63.2 94 86 91.8 63.2 69 61 91.8 58.8 94 36Z" fill="#d7bb83" fill-opacity=".14"/>
+          <circle cx="94" cy="61" r="3" fill="#f0dfb5" stroke="none"/>
+          <circle cx="44" cy="43" r="1.3" fill="#f0dfb5" stroke="none"/>
+          <circle cx="143" cy="79" r="1.3" fill="#f0dfb5" stroke="none"/>
+          <circle cx="63" cy="91" r=".9" fill="#f0dfb5" stroke="none"/>
+          <circle cx="128" cy="29" r=".9" fill="#f0dfb5" stroke="none"/>
+        </g>
+      </svg>
+      <h1 id="greeting">PF <span>2027</span></h1>
+      <p class="wish">Ať nový rok přinese klid do všedních dnů, radost do malých okamžiků a odvahu pro všechno nové.</p>
+      <p class="signature">S přáním všeho dobrého</p>
+      <button class="share" id="share" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/></svg>
+        Sdílet přání
+      </button>
+      <p class="status" id="status" aria-live="polite"></p>
+    </article>
+    <footer class="footer">Ať je rok 2027 přesně takový, jaký si přejete</footer>
+  </main>
+  <script>
+    const shareButton = document.querySelector("#share");
+    const status = document.querySelector("#status");
+
+    shareButton.addEventListener("click", async () => {
+      const shareData = {
+        title: "PF 2027",
+        text: "Ať nový rok přinese klid, radost a odvahu pro všechno nové.",
+        url: window.location.href,
+      };
+
+      try {
+        if (navigator.share) {
+          await navigator.share(shareData);
+          status.textContent = "Přání je připravené ke sdílení.";
+        } else {
+          await navigator.clipboard.writeText(window.location.href);
+          status.textContent = "Odkaz na přání je zkopírovaný.";
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") {
+          status.textContent = "Přání se nepodařilo sdílet. Zkuste to prosím znovu.";
+        }
+      }
+    });
+  </script>
+</body>
+</html>
